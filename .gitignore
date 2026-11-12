@@ -234,3 +234,5 @@ data/reports/*.csv
 # Archivos temporales
 *.tmp
 *.bak
+
+data/reports/*.json
