@@ -237,3 +237,5 @@ data/reports/*.csv
 
 data/reports/*.json
 data/reports/*.txt
+
+data/reports/reporte_calidad_datos.md
