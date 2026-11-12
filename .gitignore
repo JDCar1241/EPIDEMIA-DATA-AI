@@ -236,3 +236,4 @@ data/reports/*.csv
 *.bak
 
 data/reports/*.json
+data/reports/*.txt

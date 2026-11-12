@@ -68,14 +68,21 @@ Decisión:
 
 ### 3.5. Códigos UBIGEO
 
-Hallazgo:
-- Existen registros con códigos UBIGEO de cinco y seis caracteres.
-- Se identificaron 126,491 registros con códigos de cinco caracteres.
+Hallazgo inicial:
+- Una revisión preliminar identificó 126,491 registros aparentemente con códigos UBIGEO de cinco caracteres.
+
+Verificación posterior:
+- Se comprobó que el resultado inicial se debía a la inferencia automática de tipos numéricos de pandas.
+- Al cargar `ubigeo` directamente como texto, se verificó que los 1,065,274 registros tienen códigos de seis caracteres.
+- No se encontraron códigos de cinco caracteres ni valores nulos.
+- Se identificaron 662 códigos UBIGEO diferentes.
+- No se encontraron códigos asociados a más de un departamento, provincia o distrito en la auditoría realizada.
 
 Decisión:
 - Mantener UBIGEO como texto.
-- No completar automáticamente con ceros a la izquierda hasta contrastar los códigos con el catálogo oficial.
-- No modificar códigos geográficos sin evidencia documental.
+- No aplicar `zfill()` ni completar códigos con ceros artificialmente.
+- No modificar los códigos UBIGEO, porque la revisión confirmó que todos conservan seis caracteres.
+- Mantener la carga tipada de las columnas de códigos en todos los procesos de auditoría y preparación.
 
 ### 3.6. Códigos DIRESA
 
