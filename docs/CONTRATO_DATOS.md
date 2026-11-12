@@ -43,3 +43,13 @@ El integrante 2 debe entregar:
 - Reporte de calidad.
 - Notebook o script reproducible de limpieza.
 - Resumen de las transformaciones realizadas.
+## 7. Compatibilidad e integración
+
+- Los nombres de las columnas originales deben documentarse en el diccionario de datos.
+- No renombrar columnas sin comunicarlo y documentarlo.
+- El CSV limpio debe utilizar codificación UTF-8.
+- Los campos de fecha, año y semana epidemiológica deben tener formatos consistentes.
+- Los diagnósticos confirmados, probables y sospechosos deben mantenerse diferenciados.
+- El archivo procesado debe poder leerse utilizando Pandas y PySpark.
+- Registrar las transformaciones aplicadas y la cantidad de registros antes y después de la limpieza.
+- No calcular tasas de incidencia sin contar con denominadores poblacionales oficiales.
