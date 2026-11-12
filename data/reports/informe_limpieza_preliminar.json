@@ -1,0 +1,47 @@
+{
+    "archivo_original": "datos_abiertos_vigilancia_dengue_2000_2025_0.csv",
+    "sha256_original": "7865E8B2F5A7AEF1E8DCE159444891F2C2E59B311D574F28C55AACA5A9ABB8BA",
+    "total_registros": 1065274,
+    "total_columnas": 15,
+    "periodo": {
+        "ano_minimo": 2000,
+        "ano_maximo": 2025
+    },
+    "valores_nulos": {
+        "departamento": 0,
+        "provincia": 0,
+        "distrito": 0,
+        "localidad": 123635,
+        "enfermedad": 0,
+        "ano": 0,
+        "semana": 0,
+        "diagnostic": 0,
+        "tipo_dx": 0,
+        "diresa": 23,
+        "ubigeo": 0,
+        "localcod": 149652,
+        "edad": 0,
+        "tipo_edad": 0,
+        "sexo": 0
+    },
+    "duplicados": {
+        "copias_adicionales": 149433,
+        "filas_en_grupos_duplicados": 244511
+    },
+    "edades": {
+        "edades_negativas": 0,
+        "edades_adultas_mayores_120": 12,
+        "total_registros_para_revision": 12
+    },
+    "caracteres_geograficos_danados": {
+        "provincia": 17142,
+        "distrito": 30316,
+        "localidad": 336
+    },
+    "tratamiento": {
+        "dataset_original_modificado": false,
+        "registros_eliminados": 0,
+        "valores_corregidos": 0,
+        "dataset_procesado_generado": false
+    }
+}
