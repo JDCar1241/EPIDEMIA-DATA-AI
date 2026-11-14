@@ -1,0 +1,70 @@
+{
+    "archivo": "datos_abiertos_vigilancia_dengue_2000_2025_0.csv",
+    "sha256": "7865E8B2F5A7AEF1E8DCE159444891F2C2E59B311D574F28C55AACA5A9ABB8BA",
+    "total_registros": 1065274,
+    "total_columnas": 15,
+    "columnas": [
+        "departamento",
+        "provincia",
+        "distrito",
+        "localidad",
+        "enfermedad",
+        "ano",
+        "semana",
+        "diagnostic",
+        "tipo_dx",
+        "diresa",
+        "ubigeo",
+        "localcod",
+        "edad",
+        "tipo_edad",
+        "sexo"
+    ],
+    "tipos_datos": {
+        "departamento": "string",
+        "provincia": "string",
+        "distrito": "string",
+        "localidad": "string",
+        "enfermedad": "string",
+        "ano": "int64",
+        "semana": "int64",
+        "diagnostic": "string",
+        "tipo_dx": "string",
+        "diresa": "string",
+        "ubigeo": "string",
+        "localcod": "string",
+        "edad": "int64",
+        "tipo_edad": "string",
+        "sexo": "string"
+    },
+    "valores_nulos": {
+        "departamento": 0,
+        "provincia": 0,
+        "distrito": 0,
+        "localidad": 123635,
+        "enfermedad": 0,
+        "ano": 0,
+        "semana": 0,
+        "diagnostic": 0,
+        "tipo_dx": 0,
+        "diresa": 23,
+        "ubigeo": 0,
+        "localcod": 149652,
+        "edad": 0,
+        "tipo_edad": 0,
+        "sexo": 0
+    },
+    "memoria_mb": 709.77,
+    "periodo": {
+        "ano_minimo": 2000,
+        "ano_maximo": 2025
+    },
+    "validaciones": {
+        "columnas_obligatorias_presentes": true,
+        "edades_negativas": 0,
+        "edades_adultas_mayores_120": 12,
+        "semanas_menores_1": 0,
+        "semanas_mayores_53": 0,
+        "duplicados_exactos": 149433
+    }
+}
