@@ -1,0 +1,6 @@
+estrategia,particiones,min_registros,max_registros,media_registros,max_sobre_media,coef_variacion,particiones_vacias,desbalance_4_workers
+Departamento,23,1,239078,46316.3,5.16,1.175,0,1.004
+Año,26,3349,271531,40972.1,6.63,1.63,0,1.02
+Semana epidemiológica,53,2240,51401,20099.5,2.56,0.702,0,1.006
+UBIGEO,662,1,40003,1609.2,24.86,2.501,0,1.0
+Bloques de registros,16,66579,66580,66579.6,1.0,0.0,0,1.0
