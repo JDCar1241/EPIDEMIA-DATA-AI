@@ -7,6 +7,7 @@ RESULTS = Path(os.environ.get("DENGUE_RESULTS", ROOT / "results"))
 
 # Orden de búsqueda del CSV (el primero que exista). Se puede forzar con --csv o con la variable DENGUE_CSV.
 CSV_CANDIDATES = [
+    ROOT / "data" / "processed" / "dengue_geografia_limpia.csv",
     ROOT / "data" / "processed" / "dengue_limpio.csv",
     ROOT / "data" / "raw" / "datos_abiertos_vigilancia_dengue_2000_2025_0.csv",
     ROOT / "data" / "raw" / "dengue_original.csv",

@@ -1,4 +1,4 @@
-"""Genera el informe Word del Integrante 4 a partir de los RESULTADOS REALES guardados en results/.
+﻿"""Genera el informe Word del Integrante 4 a partir de los RESULTADOS REALES guardados en results/.
 No inventa cifras: lo que aún no se ejecutó aparece como 'PENDIENTE'.
 
     python -m src.distributed.main informe
@@ -18,7 +18,7 @@ from docx.shared import Inches, Pt, RGBColor
 from .config import ESPERADO, RESULTS
 
 AZUL = "1F4E79"
-SHA_LIMPIO = "E2E2BBFF08C3583635BECE863A9A11D0B8AC75AAD8118DA0737B6163AB7EEF11"
+SHA_LIMPIO = "F8A527A5D5F9DD975BD1DF76C730E942BA26C00D6AF8668416EC3BA36E2276A0"
 
 
 def _sombra(celda, color):
@@ -161,8 +161,9 @@ def generar(salida=None):
         "misma operación MapReduce: procesamiento secuencial, procesamiento paralelo con "
         "multiprocessing y procesamiento distribuido con una arquitectura Master–Workers sobre TCP.")
     R.p("Se evaluaron cinco estrategias de particionamiento, se implementaron las funciones Mapper y "
-        "Reducer, se validó que los tres modos producen resultados idénticos entre sí y con el archivo de "
-        "referencia del Integrante 3, y se midieron tiempos, speedup, eficiencia y memoria.")
+        "Reducer, se comprobó la equivalencia entre los tres modos de ejecución; "
+        "la comparación con la referencia del Integrante 3 queda pendiente hasta disponer "
+        "de su archivo. También se midieron tiempos, speedup, eficiencia y memoria.")
     if bm is not None:
         cpus = int(bm["cpus_maquina"].iloc[0])
         R.p(f"Las mediciones se realizaron en un equipo con {cpus} CPU lógicas y se repitieron "
@@ -174,7 +175,7 @@ def generar(salida=None):
     # ---------------- METODOLOGÍA ----------------
     R.h1("METODOLOGÍA")
     R.h2("Fuente de datos y criterio de conteo")
-    R.p("Se utilizó el archivo dengue_limpio.csv, preparado y validado por el Integrante 2 a partir de la "
+    R.p("Se utilizó el archivo dengue_geografia_limpia.csv, preparado y validado por el Integrante 2 a partir de la "
         "vigilancia epidemiológica del dengue (MINSA – CDC Perú, Datos Abiertos): 1,065,274 registros, "
         "15 columnas, periodo 2000–2025. No se volvió a limpiar ni se modificó el archivo; este módulo solo "
         "lee las columnas ano, semana, departamento, diagnostic, tipo_dx y ubigeo.")
@@ -328,8 +329,7 @@ def generar(salida=None):
         "Todas las particiones fueron procesadas exactamente una vez por algún worker.",
         "Cada familia de claves suma 1,065,274 / 955,112 / 110,162 y la agregación año–departamento tiene 433 filas.",
         "Los resultados secuencial, paralelo y distribuido son idénticos clave por clave.",
-        "El resultado coincide con una implementación independiente en Pandas (groupby) y con "
-        "referencia_procesamiento_distribuido.csv del Integrante 3 cuando el archivo está disponible.",
+        "El resultado coincide con una implementación independiente en Pandas (groupby).",
     ])
     if det:
         filas = [[k, "Sí" if v["identico_a_secuencial"] else "NO", v["diferencias"],
@@ -423,9 +423,7 @@ def generar(salida=None):
         "resultados idénticos.",
         "El particionamiento por bloques de registros logra carga equilibrada; los particionamientos por "
         "departamento, año o UBIGEO producen cargas muy desiguales en este dataset.",
-    ] + ([f"En las mediciones realizadas, el mejor speedup fue {mejor['speedup_proceso']:.2f} "
-          f"({mejor['tipo_procesamiento']} con {int(mejor['numero_trabajadores'])} trabajadores)."]
-         if bm is not None else []))
+    ])
     R.h1("RECOMENDACIONES")
     R.bullets([
         "Ejecutar el benchmark en una máquina con varios núcleos y, para demostrar distribución real, "
@@ -441,4 +439,3 @@ def generar(salida=None):
     ])
     R.d.save(salida)
     return salida
-

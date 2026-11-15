@@ -1,0 +1,47 @@
+[
+  {
+    "tipo_procesamiento": "secuencial",
+    "cantidad_registros": 1065274,
+    "numero_trabajadores": 1,
+    "numero_particiones": 16,
+    "tiempo_segundos": 0.6296,
+    "speedup": 1.0,
+    "eficiencia": 1.0
+  },
+  {
+    "tipo_procesamiento": "paralelo",
+    "cantidad_registros": 1065274,
+    "numero_trabajadores": 2,
+    "numero_particiones": 16,
+    "tiempo_segundos": 0.5307,
+    "speedup": 1.186,
+    "eficiencia": 0.593
+  },
+  {
+    "tipo_procesamiento": "paralelo",
+    "cantidad_registros": 1065274,
+    "numero_trabajadores": 4,
+    "numero_particiones": 16,
+    "tiempo_segundos": 0.5652,
+    "speedup": 1.114,
+    "eficiencia": 0.278
+  },
+  {
+    "tipo_procesamiento": "distribuido",
+    "cantidad_registros": 1065274,
+    "numero_trabajadores": 2,
+    "numero_particiones": 16,
+    "tiempo_segundos": 0.313,
+    "speedup": 2.012,
+    "eficiencia": 1.006
+  },
+  {
+    "tipo_procesamiento": "distribuido",
+    "cantidad_registros": 1065274,
+    "numero_trabajadores": 4,
+    "numero_particiones": 16,
+    "tiempo_segundos": 0.1852,
+    "speedup": 3.4,
+    "eficiencia": 0.85
+  }
+]
