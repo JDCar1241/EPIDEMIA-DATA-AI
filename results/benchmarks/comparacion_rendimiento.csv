@@ -1,0 +1,6 @@
+operacion,tipo_procesamiento,numero_trabajadores,numero_particiones,cantidad_registros,repeticiones,t_lectura_s,t_particion_s,t_init_s,t_proceso_mediana_s,t_proceso_media_s,t_proceso_desv_s,t_proceso_min_s,t_proceso_max_s,t_total_s,memoria_pico_mb,resultado_valido,modo_workers,speedup_proceso,eficiencia_proceso,speedup_total,eficiencia_total,mejora_pct_proceso,cpus_maquina
+principal,secuencial,1,16,1065274,5,1.7607,0.0168,0.0,0.6296,0.6193,0.0414,0.5533,0.6687,0.6296,222.8,True,,1.0,1.0,1.0,1.0,0.0,12
+principal,paralelo,2,16,1065274,5,1.7607,0.0168,0.151,0.5307,0.5337,0.0175,0.5136,0.5609,0.6817,281.2,True,,1.186,0.593,0.924,0.462,15.7,12
+principal,paralelo,4,16,1065274,5,1.7607,0.0168,0.1481,0.5652,0.5474,0.0333,0.4818,0.5688,0.7133,327.0,True,,1.114,0.278,0.883,0.221,10.2,12
+principal,distribuido,2,16,1065274,5,1.7607,0.0168,3.1867,0.313,0.3177,0.026,0.2888,0.3596,3.4997,815.5,True,local,2.012,1.006,0.18,0.09,50.3,12
+principal,distribuido,4,16,1065274,5,1.7607,0.0168,4.2375,0.1852,0.1894,0.0135,0.1773,0.2157,4.4227,1425.7,True,local,3.4,0.85,0.142,0.036,70.6,12
