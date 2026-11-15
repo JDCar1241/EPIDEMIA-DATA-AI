@@ -1,0 +1,39 @@
+{
+    "modelo_produccion": "lightgbm_dengue_produccion.pkl",
+    "metadata_modelo": "lightgbm_dengue_produccion_metadata.json",
+    "objetivo": "casos_confirmados",
+    "unidad_prediccion": "distrito-semana",
+    "horizonte_prediccion": "1 semana",
+    "variables_entrada": [
+        "ano",
+        "semana",
+        "lag_1",
+        "lag_2",
+        "lag_3",
+        "lag_4",
+        "media_movil_4",
+        "tendencia_4",
+        "semana_sin",
+        "semana_cos",
+        "departamento",
+        "provincia",
+        "distrito",
+        "ubigeo"
+    ],
+    "variables_categoricas": [
+        "departamento",
+        "provincia",
+        "distrito",
+        "ubigeo"
+    ],
+    "salida_principal": "casos_predichos",
+    "archivo_predicciones_evaluadas": "predicciones_dengue_2025.csv",
+    "archivo_predicciones_fuera_del_periodo_historico": "predicciones_dengue_2026_semana1.csv",
+    "archivo_metricas": "metricas_modelos_ml.csv",
+    "metricas_prueba_2025": {
+        "MAE": 3.3497791000896484,
+        "RMSE": 7.21042503794347,
+        "R2": 0.9322092282419929
+    },
+    "limitacion_prediccion_2026_s01": "La predicción 2026-S01 se generó únicamente para 29 distritos con semanas 50, 51, 52 y 53 de 2025 disponibles de forma consecutiva."
+}
