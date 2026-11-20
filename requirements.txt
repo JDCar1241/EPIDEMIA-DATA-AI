@@ -16,3 +16,4 @@ requests
 psutil
 python-docx
 pytest
+openpyxl
