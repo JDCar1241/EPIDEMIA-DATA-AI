@@ -1,0 +1,7 @@
+busqueda,modo,workers,configuraciones,t_init,t_busqueda,t_final,t_difusion,t_prediccion,t_proceso,t_total,mejor_config,MAE_validacion_2024,MAE_prueba_2025,repeticiones,speedup_busqueda,speedup_proceso,speedup_total,eficiencia_busqueda
+notebook,secuencial,1,5,0.1219,6.6974,1.1623,0.0,0.0802,7.9338,8.0542,Más hojas,9.6664,3.3498,3,1.0,1.0,1.0,1.0
+notebook,distribuido,2,5,1.8658,4.0826,1.2125,0.0257,0.2285,5.5471,7.9423,Más hojas,9.6664,3.3498,3,1.64,1.43,1.014,0.82
+notebook,distribuido,4,5,2.7965,2.7244,1.2045,0.0452,0.2062,4.1775,7.3708,Más hojas,9.6664,3.3498,3,2.458,1.899,1.093,0.614
+ampliada,secuencial,1,25,0.122,34.078,0.541,0.0,0.0428,34.6836,34.8056,hojas=15 lr=0.1 mcs=30 lambda=1.0,9.4072,3.5188,3,1.0,1.0,1.0,1.0
+ampliada,distribuido,2,25,2.5633,19.3549,0.5632,0.0067,0.2211,20.146,22.3765,hojas=15 lr=0.1 mcs=30 lambda=1.0,9.4072,3.5188,3,1.761,1.722,1.555,0.88
+ampliada,distribuido,4,25,2.7249,11.3894,0.5046,0.0108,0.2067,12.0955,15.1762,hojas=15 lr=0.1 mcs=30 lambda=1.0,9.4072,3.5188,3,2.992,2.867,2.293,0.748

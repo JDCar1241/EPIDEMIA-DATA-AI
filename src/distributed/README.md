@@ -67,11 +67,44 @@ python -m src.distributed.pyspark_job --master local[4]
 Speedup = T_secuencial / T_modo; Eficiencia = Speedup / trabajadores. Salidas en `results/benchmarks/`
 (`comparacion_rendimiento.csv/.json`, gráficos, `detalle_benchmark.json`) y `results/mapreduce/`.
 
+## 6. Machine Learning distribuido (LightGBM sobre los mismos workers TCP)
+
+Distribuye el procedimiento del notebook 06 (Integrante 5) sobre la arquitectura Master–Workers.
+Usa `data/reports/dataset_ml_entrenamiento.csv` (versionado; no requiere el CSV grande).
+
+| Fase | Qué se distribuye | Tipo de paralelismo |
+|---|---|---|
+| 1. Búsqueda de hiperparámetros | una configuración LightGBM por tarea (train 2000-2023, validación 2024, early stopping) | de tareas |
+| 2. Modelo final | la mejor configuración se reentrena con 2000-2024 en un worker | — |
+| 3. Difusión del modelo | el modelo (texto LightGBM, ~1.4 MB) se envía a todos los workers | broadcast |
+| 4. Predicción 2025 | un bloque de distritos por tarea; el coordinador consolida | de datos |
+
+```powershell
+python -m src.distributed.main ml --modo secuencial                       # 5 configuraciones del notebook
+python -m src.distributed.main ml --modo distribuido --workers 4
+python -m src.distributed.main ml --modo distribuido --workers 4 --busqueda ampliada   # 25 configuraciones
+python -m src.distributed.main ml-benchmark --repeticiones 3              # tabla + gráfico
+python -m pytest tests/test_ml_distribuido.py -v
+```
+
+`VALIDACIÓN vs notebook 06: OK` significa que se eligió la misma configuración (63 hojas, lr 0.05,
+207 iteraciones), MAE validación 2024 = 9.6664, MAE prueba 2025 = 3.3498 y las predicciones coinciden
+con `data/reports/predicciones_dengue_2025.csv`. El modo secuencial y el distribuido producen
+predicciones idénticas.
+
+**Tolerancia a fallos:** `Coordinador.repartir` reencola la tarea de un worker caído y los workers
+vivos siguen esperando mientras falten resultados (probado matando un worker en pleno entrenamiento:
+`test_tolerancia_a_fallos_worker_muere_durante_entrenamiento`).
+
+Salidas: `results/ml_distribuido/comparacion_rendimiento_ml.csv`, `grafico_tiempos_ml.png` y
+`busqueda_<notebook|ampliada>/<modo>/` (búsqueda, predicciones, tareas por worker, resumen).
+
 ## Estructura
 
 ```
 src/distributed/  config, data_io, partitioning, mapreduce (Mapper/Reducer), sequential, parallel,
-                  protocol, worker, coordinator, distributed, validate, memoria, benchmark, make_report, pyspark_job, main
-tests/test_equivalencia.py
-results/{mapreduce,benchmarks}/   (los de rendimiento se generan en tu equipo)
+                  protocol, worker, coordinator, distributed, validate, memoria, benchmark, make_report, pyspark_job, main,
+                  ml_distribuido (funciones ML), ml_job (orquestación ML), ml_benchmark
+tests/test_equivalencia.py, tests/test_ml_distribuido.py
+results/{mapreduce,benchmarks,ml_distribuido}/   (los de rendimiento se generan en tu equipo)
 ```

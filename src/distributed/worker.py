@@ -14,7 +14,7 @@ import time
 import traceback
 
 from . import protocol
-from .config import resolver_csv
+from .config import ML_CSV, resolver_csv
 from .data_io import leer_registros
 from .mapreduce import map_particion, serializar
 from .partitioning import limites
@@ -25,6 +25,8 @@ class Worker:
         self.csv = csv
         self.token = token
         self.registros = None
+        self.ml = None        # DatosML cargado con ml_load
+        self.booster = None   # modelo recibido con ml_set_model
         self.hostname = socket.gethostname()
 
     def cargar(self):
@@ -52,7 +54,35 @@ class Worker:
             parcial = map_particion(self.registros[a:b], msg["operacion"])
             return {"ok": True, "particion": i, "registros": b - a,
                     "segundos": time.perf_counter() - t, "parcial": serializar(parcial), **base}
+        if cmd.startswith("ml_"):
+            return {"ok": True, **self.manejar_ml(cmd, msg), **base}
         return {"ok": False, "error": f"comando desconocido: {cmd}"}
+
+    # ---------- Machine Learning distribuido (ver ml_distribuido.py) ----------
+    def manejar_ml(self, cmd, msg):
+        from . import ml_distribuido as ml
+        if cmd == "ml_load":
+            csv = msg.get("csv") or str(ML_CSV)
+            if self.ml is None or self.ml.csv != csv:
+                self.ml = ml.DatosML(csv)
+            return self.ml.resumen()
+        if self.ml is None:
+            raise RuntimeError("Primero envíe ml_load")
+        n_jobs = msg.get("n_jobs", 1)
+        if cmd == "ml_train":
+            return {"resultado": ml.entrenar_config(self.ml, msg["config"], n_jobs)}
+        if cmd == "ml_final":
+            texto, seg = ml.entrenar_final(self.ml, msg["config"], msg["n_iter"], n_jobs)
+            return {"modelo": texto, "segundos": seg}
+        if cmd == "ml_set_model":
+            self.booster = ml.cargar_modelo(msg["modelo"])
+            return {"bytes_modelo": len(msg["modelo"])}
+        if cmd == "ml_predict":
+            if self.booster is None:
+                raise RuntimeError("Primero envíe ml_set_model")
+            return {"resultado": ml.predecir_bloque(self.ml, self.booster, msg["bloque"],
+                                                    msg["n_bloques"], n_jobs)}
+        raise ValueError(f"comando ML desconocido: {cmd}")
 
     def servir(self, host, port):
         srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -89,7 +119,11 @@ def main():
     ap.add_argument("--csv", default=None)
     ap.add_argument("--token", default=None)
     a = ap.parse_args()
-    Worker(resolver_csv(a.csv), a.token).servir(a.host, a.port)
+    try:
+        csv = resolver_csv(a.csv)
+    except FileNotFoundError:
+        csv = None  # sin el CSV de dengue el worker solo atiende tareas de ML (ml_*)
+    Worker(csv, a.token).servir(a.host, a.port)
 
 
 if __name__ == "__main__":

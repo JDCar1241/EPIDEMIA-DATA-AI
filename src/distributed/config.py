@@ -13,6 +13,9 @@ CSV_CANDIDATES = [
     ROOT / "data" / "raw" / "dengue_original.csv",
     ROOT / "data" / "dengue_limpio.csv",
 ]
+# Dataset de Machine Learning (generado por el notebook 06 y versionado en GitHub).
+ML_CSV = Path(os.environ.get("DENGUE_ML_CSV", ROOT / "data" / "reports" / "dataset_ml_entrenamiento.csv"))
+
 REFERENCIA_CANDIDATES = [
     ROOT / "data" / "analysis" / "referencia_procesamiento_distribuido.csv",
     ROOT / "data" / "referencia_procesamiento_distribuido.csv",

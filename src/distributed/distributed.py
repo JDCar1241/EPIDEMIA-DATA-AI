@@ -26,7 +26,9 @@ def lanzar_workers_locales(n, csv, base_port=WORKER_BASE_PORT, token=None):
     procs = []
     for i in range(n):
         cmd = [sys.executable, "-m", "src.distributed.worker", "--host", "127.0.0.1",
-               "--port", str(base_port + i), "--csv", str(csv)]
+               "--port", str(base_port + i)]
+        if csv:
+            cmd += ["--csv", str(csv)]
         if token:
             cmd += ["--token", token]
         procs.append(subprocess.Popen(cmd, cwd=str(ROOT)))
@@ -58,7 +60,8 @@ class MotorDistribuido:
         self.csv, self.n, self.remotos, self.token, self.base_port = csv, n_workers, remotos, token, base_port
         self.procs, self.coord, self.t_init = [], None, 0.0
 
-    def iniciar(self):
+    def iniciar(self, cargar=True):
+        """cargar=False: solo handshake (el ML carga su propio dataset con ml_load)."""
         t0 = time.perf_counter()
         if self.remotos:
             dirs = parsear_workers(self.remotos)
@@ -66,7 +69,7 @@ class MotorDistribuido:
             self.procs = lanzar_workers_locales(self.n, self.csv, self.base_port, self.token)
             dirs = [("127.0.0.1", self.base_port + i) for i in range(self.n)]
         self.coord = Coordinador(dirs, self.token)
-        self.info = self.coord.iniciar()
+        self.info = self.coord.iniciar(cargar)
         self.t_init = time.perf_counter() - t0
         self.n = len(dirs)
         return self.info
