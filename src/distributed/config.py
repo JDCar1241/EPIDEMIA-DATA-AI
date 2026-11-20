@@ -18,6 +18,7 @@ ML_CSV = Path(os.environ.get("DENGUE_ML_CSV", ROOT / "data" / "reports" / "datas
 
 REFERENCIA_CANDIDATES = [
     ROOT / "data" / "analysis" / "referencia_procesamiento_distribuido.csv",
+    ROOT / "data" / "reports" / "referencia_procesamiento_distribuido.csv",  # salida local del notebook 05
     ROOT / "data" / "referencia_procesamiento_distribuido.csv",
 ]
 
