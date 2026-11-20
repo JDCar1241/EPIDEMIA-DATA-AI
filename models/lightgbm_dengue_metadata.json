@@ -1,0 +1,36 @@
+{
+    "modelo": "LightGBM Regressor",
+    "objetivo": "casos_confirmados",
+    "unidad_prediccion": "distrito-semana",
+    "horizonte": "1 semana",
+    "periodo_entrenamiento": "2000-2024",
+    "periodo_prueba": "2025",
+    "n_estimators": 207,
+    "num_leaves": 63,
+    "learning_rate": 0.05,
+    "features": [
+        "ano",
+        "semana",
+        "lag_1",
+        "lag_2",
+        "lag_3",
+        "lag_4",
+        "media_movil_4",
+        "tendencia_4",
+        "semana_sin",
+        "semana_cos",
+        "departamento",
+        "provincia",
+        "distrito",
+        "ubigeo"
+    ],
+    "features_categoricas": [
+        "departamento",
+        "provincia",
+        "distrito",
+        "ubigeo"
+    ],
+    "MAE_2025": 3.3497791000896484,
+    "RMSE_2025": 7.21042503794347,
+    "R2_2025": 0.9322092282419929
+}

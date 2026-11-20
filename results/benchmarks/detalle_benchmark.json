@@ -1,0 +1,702 @@
+{
+ "validacion": {
+  "secuencial": {
+   "identico_a_secuencial": true,
+   "problemas": [],
+   "diferencias": 0
+  },
+  "paralelo_2": {
+   "identico_a_secuencial": true,
+   "problemas": [],
+   "diferencias": 0
+  },
+  "paralelo_4": {
+   "identico_a_secuencial": true,
+   "problemas": [],
+   "diferencias": 0
+  },
+  "distribuido_2": {
+   "identico_a_secuencial": true,
+   "problemas": [],
+   "diferencias": 0
+  },
+  "distribuido_4": {
+   "identico_a_secuencial": true,
+   "problemas": [],
+   "diferencias": 0
+  }
+ },
+ "referencia_integrante3": null,
+ "detalle": {
+  "secuencial": {
+   "tiempos_s": [
+    0.6295653999550268,
+    0.6687378999777138,
+    0.6512037999927998,
+    0.5935567000415176,
+    0.5533048999495804
+   ],
+   "log": [
+    {
+     "particion": 0,
+     "worker": "proceso-principal",
+     "registros": 66580,
+     "segundos": 0.029726299922913313
+    },
+    {
+     "particion": 1,
+     "worker": "proceso-principal",
+     "registros": 66580,
+     "segundos": 0.04077269998379052
+    },
+    {
+     "particion": 2,
+     "worker": "proceso-principal",
+     "registros": 66580,
+     "segundos": 0.029852700070478022
+    },
+    {
+     "particion": 3,
+     "worker": "proceso-principal",
+     "registros": 66580,
+     "segundos": 0.03979330009315163
+    },
+    {
+     "particion": 4,
+     "worker": "proceso-principal",
+     "registros": 66580,
+     "segundos": 0.03015350003261119
+    },
+    {
+     "particion": 5,
+     "worker": "proceso-principal",
+     "registros": 66580,
+     "segundos": 0.04143460001796484
+    },
+    {
+     "particion": 6,
+     "worker": "proceso-principal",
+     "registros": 66580,
+     "segundos": 0.029887999990023673
+    },
+    {
+     "particion": 7,
+     "worker": "proceso-principal",
+     "registros": 66580,
+     "segundos": 0.030010199989192188
+    },
+    {
+     "particion": 8,
+     "worker": "proceso-principal",
+     "registros": 66580,
+     "segundos": 0.040842299931682646
+    },
+    {
+     "particion": 9,
+     "worker": "proceso-principal",
+     "registros": 66580,
+     "segundos": 0.03087489993777126
+    },
+    {
+     "particion": 10,
+     "worker": "proceso-principal",
+     "registros": 66579,
+     "segundos": 0.03943860006984323
+    },
+    {
+     "particion": 11,
+     "worker": "proceso-principal",
+     "registros": 66579,
+     "segundos": 0.030136799905449152
+    },
+    {
+     "particion": 12,
+     "worker": "proceso-principal",
+     "registros": 66579,
+     "segundos": 0.03941840003244579
+    },
+    {
+     "particion": 13,
+     "worker": "proceso-principal",
+     "registros": 66579,
+     "segundos": 0.030131799983792007
+    },
+    {
+     "particion": 14,
+     "worker": "proceso-principal",
+     "registros": 66579,
+     "segundos": 0.04067839996423572
+    },
+    {
+     "particion": 15,
+     "worker": "proceso-principal",
+     "registros": 66579,
+     "segundos": 0.02973419998306781
+    }
+   ]
+  },
+  "paralelo_2": {
+   "tiempos_s": [
+    0.5180647000670433,
+    0.5306635999586433,
+    0.5135521999327466,
+    0.5451869000680745,
+    0.5609292999142781
+   ],
+   "t_init_s": 0.15101190004497766,
+   "log": [
+    {
+     "particion": 0,
+     "worker": "pid-5020",
+     "registros": 66580,
+     "segundos": 0.04095339996274561
+    },
+    {
+     "particion": 1,
+     "worker": "pid-16556",
+     "registros": 66580,
+     "segundos": 0.042681099963374436
+    },
+    {
+     "particion": 2,
+     "worker": "pid-5020",
+     "registros": 66580,
+     "segundos": 0.04089119995478541
+    },
+    {
+     "particion": 3,
+     "worker": "pid-16556",
+     "registros": 66580,
+     "segundos": 0.04960969998501241
+    },
+    {
+     "particion": 4,
+     "worker": "pid-5020",
+     "registros": 66580,
+     "segundos": 0.044448800035752356
+    },
+    {
+     "particion": 5,
+     "worker": "pid-16556",
+     "registros": 66580,
+     "segundos": 0.03827269992325455
+    },
+    {
+     "particion": 6,
+     "worker": "pid-5020",
+     "registros": 66580,
+     "segundos": 0.042719800025224686
+    },
+    {
+     "particion": 7,
+     "worker": "pid-16556",
+     "registros": 66580,
+     "segundos": 0.042664799955673516
+    },
+    {
+     "particion": 8,
+     "worker": "pid-5020",
+     "registros": 66580,
+     "segundos": 0.046672899974510074
+    },
+    {
+     "particion": 9,
+     "worker": "pid-16556",
+     "registros": 66580,
+     "segundos": 0.04064429993741214
+    },
+    {
+     "particion": 10,
+     "worker": "pid-5020",
+     "registros": 66579,
+     "segundos": 0.040793600026518106
+    },
+    {
+     "particion": 11,
+     "worker": "pid-16556",
+     "registros": 66579,
+     "segundos": 0.04333070002030581
+    },
+    {
+     "particion": 12,
+     "worker": "pid-5020",
+     "registros": 66579,
+     "segundos": 0.03530959994532168
+    },
+    {
+     "particion": 13,
+     "worker": "pid-16556",
+     "registros": 66579,
+     "segundos": 0.04464960005134344
+    },
+    {
+     "particion": 14,
+     "worker": "pid-5020",
+     "registros": 66579,
+     "segundos": 0.04076210001949221
+    },
+    {
+     "particion": 15,
+     "worker": "pid-16556",
+     "registros": 66579,
+     "segundos": 0.031538199982605875
+    }
+   ]
+  },
+  "paralelo_4": {
+   "tiempos_s": [
+    0.5682360999053344,
+    0.5652172000845894,
+    0.5687798999715596,
+    0.5529456000076607,
+    0.48178819997701794
+   ],
+   "t_init_s": 0.14812369993887842,
+   "log": [
+    {
+     "particion": 0,
+     "worker": "pid-21952",
+     "registros": 66580,
+     "segundos": 0.04100239998660982
+    },
+    {
+     "particion": 1,
+     "worker": "pid-17544",
+     "registros": 66580,
+     "segundos": 0.03945619997102767
+    },
+    {
+     "particion": 2,
+     "worker": "pid-5268",
+     "registros": 66580,
+     "segundos": 0.046514300047419965
+    },
+    {
+     "particion": 3,
+     "worker": "pid-11512",
+     "registros": 66580,
+     "segundos": 0.0428930000634864
+    },
+    {
+     "particion": 4,
+     "worker": "pid-21952",
+     "registros": 66580,
+     "segundos": 0.04700929997488856
+    },
+    {
+     "particion": 5,
+     "worker": "pid-17544",
+     "registros": 66580,
+     "segundos": 0.04872149997390807
+    },
+    {
+     "particion": 6,
+     "worker": "pid-5268",
+     "registros": 66580,
+     "segundos": 0.03873369994107634
+    },
+    {
+     "particion": 7,
+     "worker": "pid-11512",
+     "registros": 66580,
+     "segundos": 0.03618090006057173
+    },
+    {
+     "particion": 8,
+     "worker": "pid-21952",
+     "registros": 66580,
+     "segundos": 0.03514169994741678
+    },
+    {
+     "particion": 9,
+     "worker": "pid-17544",
+     "registros": 66580,
+     "segundos": 0.04456389998085797
+    },
+    {
+     "particion": 10,
+     "worker": "pid-5268",
+     "registros": 66579,
+     "segundos": 0.049081900040619075
+    },
+    {
+     "particion": 11,
+     "worker": "pid-11512",
+     "registros": 66579,
+     "segundos": 0.046179500059224665
+    },
+    {
+     "particion": 12,
+     "worker": "pid-21952",
+     "registros": 66579,
+     "segundos": 0.04499149997718632
+    },
+    {
+     "particion": 13,
+     "worker": "pid-17544",
+     "registros": 66579,
+     "segundos": 0.04940739995799959
+    },
+    {
+     "particion": 14,
+     "worker": "pid-5268",
+     "registros": 66579,
+     "segundos": 0.03715460002422333
+    },
+    {
+     "particion": 15,
+     "worker": "pid-11512",
+     "registros": 66579,
+     "segundos": 0.04510580003261566
+    }
+   ]
+  },
+  "distribuido_2": {
+   "tiempos_s": [
+    0.29434190003667027,
+    0.31298470008186996,
+    0.3595536999637261,
+    0.33300550002604723,
+    0.2888363000238314
+   ],
+   "t_init_s": 3.1866841000737622,
+   "workers": [
+    {
+     "worker": "127.0.0.1:5001",
+     "ok": true,
+     "cpus": 12,
+     "hostname": "DESKTOP-BLDQPRM",
+     "pid": 4192,
+     "filas": 1065274,
+     "bytes_csv": 114277418,
+     "segundos_carga": 1.8665
+    },
+    {
+     "worker": "127.0.0.1:5002",
+     "ok": true,
+     "cpus": 12,
+     "hostname": "DESKTOP-BLDQPRM",
+     "pid": 20676,
+     "filas": 1065274,
+     "bytes_csv": 114277418,
+     "segundos_carga": 1.9476
+    }
+   ],
+   "log": [
+    {
+     "particion": 0,
+     "worker": "127.0.0.1:5001",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 4192,
+     "registros": 66580,
+     "segundos": 0.032938600052148104
+    },
+    {
+     "particion": 1,
+     "worker": "127.0.0.1:5002",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 20676,
+     "registros": 66580,
+     "segundos": 0.03520269994623959
+    },
+    {
+     "particion": 2,
+     "worker": "127.0.0.1:5001",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 4192,
+     "registros": 66580,
+     "segundos": 0.03469579992815852
+    },
+    {
+     "particion": 3,
+     "worker": "127.0.0.1:5002",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 20676,
+     "registros": 66580,
+     "segundos": 0.03320260008331388
+    },
+    {
+     "particion": 4,
+     "worker": "127.0.0.1:5001",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 4192,
+     "registros": 66580,
+     "segundos": 0.0356799999717623
+    },
+    {
+     "particion": 5,
+     "worker": "127.0.0.1:5002",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 20676,
+     "registros": 66580,
+     "segundos": 0.03754779999144375
+    },
+    {
+     "particion": 6,
+     "worker": "127.0.0.1:5001",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 4192,
+     "registros": 66580,
+     "segundos": 0.03187339997384697
+    },
+    {
+     "particion": 7,
+     "worker": "127.0.0.1:5002",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 20676,
+     "registros": 66580,
+     "segundos": 0.03264519991353154
+    },
+    {
+     "particion": 8,
+     "worker": "127.0.0.1:5002",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 20676,
+     "registros": 66580,
+     "segundos": 0.03370050003286451
+    },
+    {
+     "particion": 9,
+     "worker": "127.0.0.1:5001",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 4192,
+     "registros": 66580,
+     "segundos": 0.032064300030469894
+    },
+    {
+     "particion": 10,
+     "worker": "127.0.0.1:5001",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 4192,
+     "registros": 66579,
+     "segundos": 0.03283489996101707
+    },
+    {
+     "particion": 11,
+     "worker": "127.0.0.1:5002",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 20676,
+     "registros": 66579,
+     "segundos": 0.03906700003426522
+    },
+    {
+     "particion": 12,
+     "worker": "127.0.0.1:5001",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 4192,
+     "registros": 66579,
+     "segundos": 0.03521780006121844
+    },
+    {
+     "particion": 13,
+     "worker": "127.0.0.1:5002",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 20676,
+     "registros": 66579,
+     "segundos": 0.033403399982489645
+    },
+    {
+     "particion": 14,
+     "worker": "127.0.0.1:5001",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 4192,
+     "registros": 66579,
+     "segundos": 0.033848099992610514
+    },
+    {
+     "particion": 15,
+     "worker": "127.0.0.1:5002",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 20676,
+     "registros": 66579,
+     "segundos": 0.03333769994787872
+    }
+   ]
+  },
+  "distribuido_4": {
+   "tiempos_s": [
+    0.17731219995766878,
+    0.18521360005252063,
+    0.18353129993192852,
+    0.1853028000332415,
+    0.21568269992712885
+   ],
+   "t_init_s": 4.237457500072196,
+   "workers": [
+    {
+     "worker": "127.0.0.1:5001",
+     "ok": true,
+     "cpus": 12,
+     "hostname": "DESKTOP-BLDQPRM",
+     "pid": 19416,
+     "filas": 1065274,
+     "bytes_csv": 114277418,
+     "segundos_carga": 2.9998
+    },
+    {
+     "worker": "127.0.0.1:5002",
+     "ok": true,
+     "cpus": 12,
+     "hostname": "DESKTOP-BLDQPRM",
+     "pid": 9504,
+     "filas": 1065274,
+     "bytes_csv": 114277418,
+     "segundos_carga": 2.9051
+    },
+    {
+     "worker": "127.0.0.1:5003",
+     "ok": true,
+     "cpus": 12,
+     "hostname": "DESKTOP-BLDQPRM",
+     "pid": 13092,
+     "filas": 1065274,
+     "bytes_csv": 114277418,
+     "segundos_carga": 3.0
+    },
+    {
+     "worker": "127.0.0.1:5004",
+     "ok": true,
+     "cpus": 12,
+     "hostname": "DESKTOP-BLDQPRM",
+     "pid": 13108,
+     "filas": 1065274,
+     "bytes_csv": 114277418,
+     "segundos_carga": 2.9778
+    }
+   ],
+   "log": [
+    {
+     "particion": 0,
+     "worker": "127.0.0.1:5001",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 19416,
+     "registros": 66580,
+     "segundos": 0.0563769000582397
+    },
+    {
+     "particion": 1,
+     "worker": "127.0.0.1:5002",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 9504,
+     "registros": 66580,
+     "segundos": 0.04468560009263456
+    },
+    {
+     "particion": 2,
+     "worker": "127.0.0.1:5003",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 13092,
+     "registros": 66580,
+     "segundos": 0.05275949998758733
+    },
+    {
+     "particion": 3,
+     "worker": "127.0.0.1:5004",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 13108,
+     "registros": 66580,
+     "segundos": 0.05285350000485778
+    },
+    {
+     "particion": 4,
+     "worker": "127.0.0.1:5002",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 9504,
+     "registros": 66580,
+     "segundos": 0.045601700083352625
+    },
+    {
+     "particion": 5,
+     "worker": "127.0.0.1:5004",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 13108,
+     "registros": 66580,
+     "segundos": 0.043700599926523864
+    },
+    {
+     "particion": 6,
+     "worker": "127.0.0.1:5003",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 13092,
+     "registros": 66580,
+     "segundos": 0.04868109989911318
+    },
+    {
+     "particion": 7,
+     "worker": "127.0.0.1:5001",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 19416,
+     "registros": 66580,
+     "segundos": 0.054012699984014034
+    },
+    {
+     "particion": 8,
+     "worker": "127.0.0.1:5002",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 9504,
+     "registros": 66580,
+     "segundos": 0.041396799962967634
+    },
+    {
+     "particion": 9,
+     "worker": "127.0.0.1:5004",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 13108,
+     "registros": 66580,
+     "segundos": 0.04541849996894598
+    },
+    {
+     "particion": 10,
+     "worker": "127.0.0.1:5003",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 13092,
+     "registros": 66579,
+     "segundos": 0.05372610001359135
+    },
+    {
+     "particion": 11,
+     "worker": "127.0.0.1:5001",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 19416,
+     "registros": 66579,
+     "segundos": 0.047771799960173666
+    },
+    {
+     "particion": 12,
+     "worker": "127.0.0.1:5002",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 9504,
+     "registros": 66579,
+     "segundos": 0.05189460003748536
+    },
+    {
+     "particion": 13,
+     "worker": "127.0.0.1:5004",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 13108,
+     "registros": 66579,
+     "segundos": 0.045653300010599196
+    },
+    {
+     "particion": 14,
+     "worker": "127.0.0.1:5003",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 13092,
+     "registros": 66579,
+     "segundos": 0.04098730010446161
+    },
+    {
+     "particion": 15,
+     "worker": "127.0.0.1:5001",
+     "host": "DESKTOP-BLDQPRM",
+     "pid_worker": 19416,
+     "registros": 66579,
+     "segundos": 0.03803300007712096
+    }
+   ]
+  }
+ },
+ "cpus": 12,
+ "csv": "..\\EPIDEMIA-DATA-AI\\data\\processed\\dengue_geografia_limpia.csv",
+ "bytes_csv": 114277418
+}
