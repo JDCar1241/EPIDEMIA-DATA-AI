@@ -51,6 +51,8 @@ def cmd_ejecutar(a):
         info = m.iniciar()
         print("Workers:", json.dumps(info, indent=1))
         res, tm, log = m.ejecutar(a.particiones, a.operacion)
+        if m.coord.errores:
+            print("Fallos tolerados (particiones reasignadas):", m.coord.errores)
         m.cerrar()
     n = len(registros)
     prob = validate.validar_totales(res, familias) + validate.validar_log(log, n, a.particiones)

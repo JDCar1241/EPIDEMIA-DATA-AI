@@ -45,6 +45,7 @@ class Coordinador:
         self.conexiones = [ConexionWorker(h, p, token) for h, p in direcciones]
         self.info = []
         self.t_init = 0.0
+        self.errores = []  # fallos tolerados en la última ejecución (tareas reasignadas)
 
     def iniciar(self, cargar=True):
         """Handshake + carga del CSV en cada worker (en paralelo). Devuelve info por worker.
@@ -69,36 +70,16 @@ class Coordinador:
 
     def ejecutar(self, n_particiones, operacion="completa"):
         t0 = time.perf_counter()
-        cola = queue.Queue()
-        for i in range(n_particiones):
-            cola.put(i)
-        parciales, log, lock = {}, [], threading.Lock()
-        errores = []
-
-        def bucle(c):
-            while c.vivo:
-                try:
-                    i = cola.get_nowait()
-                except queue.Empty:
-                    return
-                try:
-                    r = c.pedir(cmd="map", particion=i, n_particiones=n_particiones, operacion=operacion)
-                    with lock:
-                        parciales[i] = deserializar(r["parcial"])
-                        log.append({"particion": i, "worker": c.nombre, "host": r["hostname"],
-                                    "pid_worker": r["pid"], "registros": r["registros"],
-                                    "segundos": r["segundos"]})
-                except Exception as e:  # tolerancia a fallos: reasigna la partición
-                    c.vivo = False
-                    cola.put(i)
-                    errores.append(f"{c.nombre}: {e}")
-                    return
-
-        hilos = [threading.Thread(target=bucle, args=(c,)) for c in self.conexiones]
-        [h.start() for h in hilos]
-        [h.join() for h in hilos]
-        if len(parciales) != n_particiones:
-            raise RuntimeError(f"Faltan particiones ({len(parciales)}/{n_particiones}). {errores}")
+        # Planificación dinámica + tolerancia a fallos: ver repartir(). Si un worker cae, su
+        # partición vuelve a la cola y la procesa otro worker vivo, aunque los demás ya hayan terminado.
+        tareas = [{"particion": i, "n_particiones": n_particiones, "operacion": operacion}
+                  for i in range(n_particiones)]
+        resp, log_tareas, self.errores = self.repartir(
+            "map", tareas, procesar=lambda r: {**r, "parcial": deserializar(r["parcial"])})
+        parciales = {r["particion"]: r["parcial"] for r in resp}
+        log = [{"particion": resp[l["tarea"]]["particion"], "worker": l["worker"], "host": l["host"],
+                "pid_worker": l["pid_worker"], "registros": resp[l["tarea"]]["registros"],
+                "segundos": resp[l["tarea"]]["segundos"]} for l in log_tareas]
         t_map = time.perf_counter() - t0
         t1 = time.perf_counter()
         resultado = reducer([parciales[i] for i in range(n_particiones)])
@@ -127,13 +108,15 @@ class Coordinador:
             raise RuntimeError(f"Ningún worker respondió a {msg.get('cmd')}. {errores}")
         return resp
 
-    def repartir(self, cmd, tareas, espera=0.05):
+    def repartir(self, cmd, tareas, procesar=None, espera=0.01):
         """Planificación DINÁMICA de tareas independientes con TOLERANCIA A FALLOS.
 
         tareas: lista de dicts (argumentos del mensaje). Cada worker toma una tarea de la cola al
         quedar libre (balanceo de carga automático). Si un worker falla, su tarea vuelve a la cola y
         la toma otro worker vivo: los hilos siguen esperando mientras queden tareas sin resultado,
         de modo que una tarea reencolada nunca queda huérfana.
+        procesar: función opcional aplicada a cada respuesta en el hilo de su worker (p. ej.
+        deserializar), solapada con el cómputo de los demás workers.
         Devuelve (respuestas en el orden de `tareas`, log por tarea, errores)."""
         cola = queue.Queue()
         for i, t in enumerate(tareas):
@@ -159,11 +142,13 @@ class Coordinador:
                     with lock:
                         errores.append(f"{c.nombre} falló en tarea {i}: {e}")
                     return
+                entrada = {"tarea": i, "worker": c.nombre, "host": r.get("hostname"),
+                           "pid_worker": r.get("pid"), "segundos_ida_vuelta": time.perf_counter() - t0}
+                if procesar:
+                    r = procesar(r)
                 with lock:
                     resultados[i] = r
-                    log.append({"tarea": i, "worker": c.nombre, "host": r.get("hostname"),
-                                "pid_worker": r.get("pid"),
-                                "segundos_ida_vuelta": time.perf_counter() - t0})
+                    log.append(entrada)
 
         hilos = [threading.Thread(target=bucle, args=(c,)) for c in self.vivos()]
         [h.start() for h in hilos]
