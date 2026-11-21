@@ -44,10 +44,10 @@ export default function Panorama() {
       </div>
 
       <div className="kpis">
-        <Kpi etiqueta={`Notificaciones · ${ambito}`} valor={tot ? num(tot.n) : "–"} detalle="Registros de vigilancia" />
-        <Kpi etiqueta="Casos confirmados" color={C1} valor={tot ? num(tot.c) : "–"} detalle={tot && tot.n ? `${pct((tot.c / tot.n) * 100)} del total` : ""} />
-        <Kpi etiqueta="Casos probables" color={C2} valor={tot ? num(tot.p) : "–"} detalle={tot && tot.n ? `${pct((tot.p / tot.n) * 100)} del total` : ""} />
-        <Kpi etiqueta={`Año con más notificaciones${dep ? ` (${nombre(dep)})` : ""}`} valor={tot?.pico ? tot.pico.ano : "–"}
+        <Kpi icono="registros" etiqueta={`Notificaciones · ${ambito}`} valor={tot ? num(tot.n) : "–"} detalle="Registros de vigilancia" />
+        <Kpi icono="confirmado" etiqueta="Casos confirmados" color={C1} valor={tot ? num(tot.c) : "–"} detalle={tot && tot.n ? `${pct((tot.c / tot.n) * 100)} del total` : ""} />
+        <Kpi icono="probable" etiqueta="Casos probables" color={C2} valor={tot ? num(tot.p) : "–"} detalle={tot && tot.n ? `${pct((tot.p / tot.n) * 100)} del total` : ""} />
+        <Kpi icono="calendario" etiqueta={`Año con más notificaciones${dep ? ` (${nombre(dep)})` : ""}`} valor={tot?.pico ? tot.pico.ano : "–"}
           detalle={tot?.pico ? `${num(tot.pico.total_notificaciones)} notificaciones` : ""} />
       </div>
 
@@ -121,14 +121,14 @@ function Demografia({ d }) {
   return (
     <>
       <div style={{ display: "flex", gap: 16, marginBottom: 12, fontSize: 13 }}>
-        <div><b style={{ fontSize: 18 }}>{pct((f / total) * 100)}</b><div className="kpi-det">Mujeres · {num(f)}</div></div>
-        <div><b style={{ fontSize: 18 }}>{pct((m / total) * 100)}</b><div className="kpi-det">Hombres · {num(m)}</div></div>
+        <div><b style={{ fontSize: 22, fontFamily: "var(--font-display)", fontWeight: 800 }}>{pct((f / total) * 100)}</b><div className="kpi-det">Mujeres · {num(f)}</div></div>
+        <div><b style={{ fontSize: 22, fontFamily: "var(--font-display)", fontWeight: 800 }}>{pct((m / total) * 100)}</b><div className="kpi-det">Hombres · {num(m)}</div></div>
       </div>
       <ResponsiveContainer width="100%" height={200}>
         <BarChart data={d.edad} margin={{ top: 4, right: 8, left: 0, bottom: 0 }} barCategoryGap={4}>
           <CartesianGrid vertical={false} />
           <XAxis dataKey="grupo" {...EJE} />
-          <YAxis {...EJE} tickFormatter={compacto} width={48} />
+          <YAxis {...EJE} tickFormatter={compacto} width={60} />
           <Tooltip cursor={{ fill: "var(--surface-2)" }} content={<TooltipFilas titulo={(x) => `${x.grupo} años`}
             filas={[{ clave: "total_notificaciones", etiqueta: "Notificaciones" }]} />} />
           <Bar isAnimationActive={false} dataKey="total_notificaciones" fill={C1} radius={[4, 4, 0, 0]} />

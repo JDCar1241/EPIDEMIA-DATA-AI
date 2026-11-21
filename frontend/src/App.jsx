@@ -3,12 +3,13 @@ import Panorama from "./secciones/Panorama.jsx";
 import Incidencia from "./secciones/Incidencia.jsx";
 import Predicciones from "./secciones/Predicciones.jsx";
 import Distribuido from "./secciones/Distribuido.jsx";
+import { Icono } from "./componentes/comunes.jsx";
 
 const SECCIONES = [
-  ["panorama", "Panorama", Panorama],
-  ["incidencia", "Incidencia", Incidencia],
-  ["predicciones", "Predicciones ML", Predicciones],
-  ["distribuido", "Cómputo distribuido", Distribuido],
+  ["panorama", "Panorama", Panorama, "panorama"],
+  ["incidencia", "Incidencia", Incidencia, "mapa"],
+  ["predicciones", "Predicciones ML", Predicciones, "cerebro"],
+  ["distribuido", "Cómputo distribuido", Distribuido, "red"],
 ];
 
 function leer(clave, defecto) {
@@ -23,7 +24,7 @@ export default function App() {
   const [actual, setActual] = useState(SECCIONES.some((s) => s[0] === inicial) ? inicial : "panorama");
   const [tema, setTema] = useState(() => leer("tema", ""));
 
-  useEffect(() => { location.hash = actual; }, [actual]);
+  useEffect(() => { location.hash = actual; window.scrollTo({ top: 0 }); }, [actual]);
   useEffect(() => {
     if (tema) document.documentElement.dataset.theme = tema;
     else delete document.documentElement.dataset.theme;
@@ -31,7 +32,8 @@ export default function App() {
   }, [tema]);
 
   const oscuro = tema ? tema === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-  const Seccion = SECCIONES.find((s) => s[0] === actual)[2];
+  const indice = SECCIONES.findIndex((s) => s[0] === actual);
+  const [, etiqueta, Seccion] = SECCIONES[indice];
 
   return (
     <>
@@ -39,28 +41,40 @@ export default function App() {
         <div className="cabecera-in">
           <div className="marca">
             <div className="marca-logo" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 17l6-7 4 3 8-9" /></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 17l6-7 4 3 8-9" /><path d="M15 4h6v6" /></svg>
             </div>
             <div>
-              <h1>EPIDEMIA DATA AI</h1>
+              <h1>EPIDEMIA <span>DATA AI</span></h1>
               <p>Dengue en el Perú, 2000–2025 · CDC Perú / MINSA</p>
             </div>
           </div>
           <nav className="pestanas" role="tablist" aria-label="Secciones">
-            {SECCIONES.map(([id, txt]) => (
-              <button key={id} role="tab" className="pestana" aria-selected={actual === id} onClick={() => setActual(id)}>{txt}</button>
+            {SECCIONES.map(([id, txt, , icono]) => (
+              <button key={id} role="tab" className="pestana" aria-selected={actual === id} onClick={() => setActual(id)}>
+                <Icono nombre={icono} tam={15} />{txt}
+              </button>
             ))}
           </nav>
-          <button className="tema" onClick={() => setTema(oscuro ? "light" : "dark")} aria-label="Cambiar tema">
-            {oscuro ? "☀ Claro" : "☾ Oscuro"}
+          <button className="tema" onClick={() => setTema(oscuro ? "light" : "dark")}
+            aria-label={oscuro ? "Cambiar a tema claro" : "Cambiar a tema oscuro"} title={oscuro ? "Tema claro" : "Tema oscuro"}>
+            <Icono nombre={oscuro ? "sol" : "luna"} tam={17} />
           </button>
         </div>
       </header>
-      <main><Seccion /></main>
+      <main>
+        <div className="vista" key={actual}>
+          <div className="ceja"><i />{String(indice + 1).padStart(2, "0")} · {etiqueta}</div>
+          <Seccion />
+        </div>
+      </main>
       <footer className="pie">
-        Fuente: Plataforma Nacional de Datos Abiertos (MINSA – CDC Perú), población INEI. Cada registro es una notificación
-        epidemiológica, no necesariamente un paciente único. Proyecto académico UPAO – Cómputo Distribuido y Paralelo 2026.
-        Límites departamentales: juaneladio/peru-geojson (MPL-2.0).
+        <div className="pie-in">
+          <b>EPIDEMIA DATA AI</b>
+          <span>Fuente: Plataforma Nacional de Datos Abiertos (MINSA – CDC Perú) y población estimada del INEI. Cada registro es
+            una notificación epidemiológica, no necesariamente un paciente único.</span>
+          <span>UPAO · 2026</span>
+          <span>Proyecto académico del curso Cómputo Distribuido y Paralelo. Límites departamentales: juaneladio/peru-geojson (MPL-2.0).</span>
+        </div>
       </footer>
     </>
   );

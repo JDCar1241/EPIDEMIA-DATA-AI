@@ -31,11 +31,11 @@ export default function Incidencia() {
       </div>
 
       <div className="kpis">
-        <Kpi etiqueta={`Mayor incidencia ${ano}`} valor={lider ? nombre(lider.departamento) : "–"}
+        <Kpi icono="objetivo" etiqueta={`Mayor incidencia ${ano}`} valor={lider ? nombre(lider.departamento) : "–"}
           detalle={lider ? `${num(lider.incidencia_por_100mil, 1)} por 100 000 hab.` : ""} />
-        <Kpi etiqueta={`Más casos confirmados ${ano}`} valor={masCasos ? nombre(masCasos.departamento) : "–"}
+        <Kpi icono="registros" etiqueta={`Más casos confirmados ${ano}`} valor={masCasos ? nombre(masCasos.departamento) : "–"}
           detalle={masCasos ? `${num(masCasos.casos_confirmados)} casos · ${num(masCasos.incidencia_por_100mil, 1)} por 100 000` : ""} />
-        <Kpi etiqueta={`${nombre(dep)} · ${ano}`} valor={sel ? num(sel.incidencia_por_100mil, 1) : "–"}
+        <Kpi icono="mapa" etiqueta={`${nombre(dep)} · ${ano}`} valor={sel ? num(sel.incidencia_por_100mil, 1) : "–"}
           detalle={sel ? `${num(sel.casos_confirmados)} casos · población ${num(sel.poblacion)}` : ""} />
       </div>
 

@@ -24,10 +24,10 @@ export default function Predicciones() {
       <p className="seccion-sub">Modelo LightGBM que estima los casos confirmados de un distrito en la semana siguiente a partir de las 4 semanas previas, la estacionalidad y la ubicación. Entrenado con 2000–2024 y evaluado con 2025, un año que no se usó para entrenar.</p>
 
       <div className="kpis">
-        <Kpi etiqueta="MAE LightGBM (prueba 2025)" color={C1} valor={lgb ? num(lgb.MAE, 2) : "–"} detalle="casos de error medio por distrito-semana" />
-        <Kpi etiqueta="MAE modelo base (persistencia)" color={C2} valor={base ? num(base.MAE, 2) : "–"} detalle="«la próxima semana = esta semana»" />
-        <Kpi etiqueta="Reducción del error" valor={lgb && base ? pct((1 - lgb.MAE / base.MAE) * 100) : "–"} detalle={lgb && base ? `RMSE ${num(lgb.RMSE, 2)} vs ${num(base.RMSE, 2)}` : ""} />
-        <Kpi etiqueta="R² LightGBM" valor={lgb ? num(lgb.R2, 3) : "–"} detalle="variabilidad explicada en 2025" />
+        <Kpi icono="cerebro" etiqueta="MAE LightGBM (prueba 2025)" color={C1} valor={lgb ? num(lgb.MAE, 2) : "–"} detalle="casos de error medio por distrito-semana" />
+        <Kpi icono="calendario" etiqueta="MAE modelo base (persistencia)" color={C2} valor={base ? num(base.MAE, 2) : "–"} detalle="«la próxima semana = esta semana»" />
+        <Kpi icono="rayo" etiqueta="Reducción del error" valor={lgb && base ? pct((1 - lgb.MAE / base.MAE) * 100) : "–"} detalle={lgb && base ? `RMSE ${num(lgb.RMSE, 2)} vs ${num(base.RMSE, 2)}` : ""} />
+        <Kpi icono="objetivo" etiqueta="R² LightGBM" valor={lgb ? num(lgb.R2, 3) : "–"} detalle="variabilidad explicada en 2025" />
       </div>
 
       <div className="grilla">
