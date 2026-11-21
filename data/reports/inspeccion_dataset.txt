@@ -1,0 +1,66 @@
+
+EPIDEMIA DATA AI
+REPORTE INICIAL DE INSPECCIÓN DEL DATASET
+
+Archivo: datos_abiertos_vigilancia_dengue_2000_2025_0.csv
+Tamaño: 117866478 bytes
+Tamaño MiB: 112.41
+Codificación: utf-8-sig
+Separador: ','
+
+TOTAL DE REGISTROS: 1065274
+TOTAL DE COLUMNAS: 15
+MEMORIA UTILIZADA: 612.08 MiB
+
+REGISTROS DUPLICADOS EXACTOS: 149433
+PORCENTAJE DE DUPLICADOS: 14.03%
+
+TIPOS DE DATOS:
+departamento     object
+provincia        object
+distrito         object
+localidad        object
+enfermedad       object
+ano               int64
+semana            int64
+diagnostic       object
+tipo_dx          object
+diresa          float64
+ubigeo            int64
+localcod         object
+edad              int64
+tipo_edad        object
+sexo             object
+
+VALORES NULOS:
+     columna  valores_nulos  porcentaje_nulos
+    localcod         149652         14.048217
+   localidad         123635         11.605934
+      diresa             23          0.002159
+    distrito              0          0.000000
+  enfermedad              0          0.000000
+   provincia              0          0.000000
+departamento              0          0.000000
+      semana              0          0.000000
+         ano              0          0.000000
+     tipo_dx              0          0.000000
+  diagnostic              0          0.000000
+      ubigeo              0          0.000000
+        edad              0          0.000000
+   tipo_edad              0          0.000000
+        sexo              0          0.000000
+
+ESTADÍSTICAS NUMÉRICAS:
+                ano        semana        diresa        ubigeo          edad
+count  1.065274e+06  1.065274e+06  1.065251e+06  1.065274e+06  1.065274e+06
+mean   2.019451e+03  2.051880e+01  2.422428e+01  1.570012e+05  1.435708e+02
+std    6.117343e+00  1.259488e+01  1.331423e+01  5.729012e+04  8.080368e+04
+min    2.000000e+03  1.000000e+00  2.000000e+00  1.010100e+04  0.000000e+00
+25%    2.017000e+03  1.200000e+01  1.300000e+01  1.301030e+05  1.500000e+01
+50%    2.023000e+03  1.800000e+01  2.200000e+01  1.601010e+05  2.800000e+01
+75%    2.024000e+03  2.500000e+01  3.200000e+01  2.004010e+05  4.300000e+01
+max    2.025000e+03  5.300000e+01  5.300000e+01  2.504010e+05  7.196364e+07
+
+NOTA:
+Este reporte corresponde a una inspección inicial.
+No se han eliminado ni modificado registros.

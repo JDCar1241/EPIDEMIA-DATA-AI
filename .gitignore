@@ -218,3 +218,24 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ==========================================
+# EPIDEMIA DATA AI - ARCHIVOS DEL DATASET
+# ==========================================
+
+# Dataset original y datos procesados
+data/raw/
+data/processed/
+data/rejected/
+
+# Informes generados en CSV
+data/reports/*.csv
+
+# Archivos temporales
+*.tmp
+*.bak
+
+data/reports/*.json
+data/reports/*.txt
+
+data/reports/reporte_calidad_datos.md

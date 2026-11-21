@@ -15,16 +15,57 @@ EPIDEMIA DATA AI es un proyecto académico que busca analizar información hist�
 
 ## Tecnologías
 
-- Python
-- Pandas y NumPy
-- PySpark
-- Multiprocessing
-- LightGBM
-- FastAPI
-- React
-- PostgreSQL
-- Git y GitHub
-- Google Colab
+- Python 3.12, Pandas y NumPy
+- MapReduce propio: secuencial, `multiprocessing` y Master–Workers sobre sockets TCP
+- PySpark (modo local)
+- LightGBM (entrenamiento y predicción también distribuidos entre los workers)
+- FastAPI + Uvicorn (API REST)
+- React + Vite, Recharts y d3-geo (dashboard)
+- Jupyter / Google Colab, Git y GitHub
+
+## Cómo ejecutar
+
+### 1. Entorno de Python
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+### 2. Datos
+
+Los CSV grandes (~112 MB) no se suben a GitHub. Descargue el dataset oficial en
+`data/raw/datos_abiertos_vigilancia_dengue_2000_2025_0.csv` y prepare los archivos con los scripts
+de `src/data_processing/` (ver `docs/data/README_datos.md`). El resto de insumos y resultados
+(población INEI, referencias, dataset de ML, modelos) ya están versionados.
+
+### 3. Procesamiento distribuido y Machine Learning
+
+```powershell
+python -m src.distributed.main ejecutar --modo distribuido --workers 4   # MapReduce
+python -m src.distributed.main ml --modo distribuido --workers 4         # ML distribuido
+python -m pytest tests/ -v                                              # pruebas
+```
+
+Más detalles en `src/distributed/README.md`.
+
+### 4. Dashboard (API + frontend)
+
+```powershell
+cd frontend; npm install; npm run build; cd ..        # compila el dashboard (una sola vez)
+uvicorn src.api.main:app --port 8000                   # API + dashboard
+```
+
+Abra http://localhost:8000 (dashboard) o http://localhost:8000/docs (documentación de la API).
+Para desarrollar el frontend con recarga automática: `uvicorn src.api.main:app --reload --port 8000`
+en una terminal y `cd frontend; npm run dev` en otra (http://localhost:5173).
+
+El dashboard tiene cuatro secciones: **Panorama** (indicadores, evolución anual y semanal, ranking y
+perfil demográfico), **Incidencia** (mapa del Perú por 100 000 habitantes, ranking y tendencias),
+**Predicciones ML** (métricas, predicciones 2025 y 2026, simulador con el modelo en vivo) y
+**Cómputo distribuido** (benchmarks y ejecución en vivo del MapReduce y del ML distribuido con
+diagrama de Gantt por worker).
 
 ## Organización del equipo
 

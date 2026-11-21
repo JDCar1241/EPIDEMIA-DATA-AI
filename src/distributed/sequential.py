@@ -10,7 +10,7 @@ def ejecutar_secuencial(particiones, operacion="completa"):
         t = time.perf_counter()
         parciales.append(map_particion(part, operacion))
         log.append({"particion": i, "worker": "proceso-principal", "registros": len(part),
-                    "segundos": time.perf_counter() - t})
+                    "inicio_s": t - t0, "segundos": time.perf_counter() - t})
     t_map = time.perf_counter() - t0
     t1 = time.perf_counter()
     resultado = reducer(parciales)

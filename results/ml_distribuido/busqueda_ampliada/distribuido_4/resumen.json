@@ -1,0 +1,123 @@
+{
+  "modo": "distribuido",
+  "tipo_busqueda": "ampliada",
+  "datos": {
+    "filas": 40805,
+    "train": 31682,
+    "validacion": 6584,
+    "train_final": 38266,
+    "prueba": 2539,
+    "distritos_prueba": 180,
+    "segundos_carga": 0.0984
+  },
+  "mejor": {
+    "nombre": "hojas=15 lr=0.1 mcs=30 lambda=1.0",
+    "num_leaves": 15,
+    "learning_rate": 0.1,
+    "min_child_samples": 30,
+    "reg_lambda": 1.0,
+    "orden": 9,
+    "mejor_iteracion": 174,
+    "MAE": 9.40722380420458,
+    "RMSE": 21.620855756220035,
+    "R2": 0.9413798659777262,
+    "segundos": 0.7479503000004115
+  },
+  "metricas_prueba_2025": {
+    "MAE": 3.518813233151702,
+    "RMSE": 7.852485166945437,
+    "R2": 0.9195986954823948
+  },
+  "tiempos": {
+    "t_init": 2.7606462000003376,
+    "t_busqueda": 11.389431399999921,
+    "t_final": 0.5107416999999259,
+    "t_difusion": 0.009243900000001304,
+    "t_prediccion": 0.18607710000014777,
+    "t_proceso": 12.095494099999996,
+    "t_total": 15.17620850000003
+  },
+  "workers": [
+    {
+      "worker": "127.0.0.1:5001",
+      "ok": true,
+      "cpus": 12,
+      "hostname": "DESKTOP-BLDQPRM",
+      "pid": 17512
+    },
+    {
+      "worker": "127.0.0.1:5002",
+      "ok": true,
+      "cpus": 12,
+      "hostname": "DESKTOP-BLDQPRM",
+      "pid": 3032
+    },
+    {
+      "worker": "127.0.0.1:5003",
+      "ok": true,
+      "cpus": 12,
+      "hostname": "DESKTOP-BLDQPRM",
+      "pid": 11468
+    },
+    {
+      "worker": "127.0.0.1:5004",
+      "ok": true,
+      "cpus": 12,
+      "hostname": "DESKTOP-BLDQPRM",
+      "pid": 7260
+    }
+  ],
+  "carga_workers": {
+    "127.0.0.1:5001": {
+      "ok": true,
+      "filas": 40805,
+      "train": 31682,
+      "validacion": 6584,
+      "train_final": 38266,
+      "prueba": 2539,
+      "distritos_prueba": 180,
+      "segundos_carga": 0.2044,
+      "hostname": "DESKTOP-BLDQPRM",
+      "pid": 17512
+    },
+    "127.0.0.1:5003": {
+      "ok": true,
+      "filas": 40805,
+      "train": 31682,
+      "validacion": 6584,
+      "train_final": 38266,
+      "prueba": 2539,
+      "distritos_prueba": 180,
+      "segundos_carga": 0.2129,
+      "hostname": "DESKTOP-BLDQPRM",
+      "pid": 11468
+    },
+    "127.0.0.1:5002": {
+      "ok": true,
+      "filas": 40805,
+      "train": 31682,
+      "validacion": 6584,
+      "train_final": 38266,
+      "prueba": 2539,
+      "distritos_prueba": 180,
+      "segundos_carga": 0.2181,
+      "hostname": "DESKTOP-BLDQPRM",
+      "pid": 3032
+    },
+    "127.0.0.1:5004": {
+      "ok": true,
+      "filas": 40805,
+      "train": 31682,
+      "validacion": 6584,
+      "train_final": 38266,
+      "prueba": 2539,
+      "distritos_prueba": 180,
+      "segundos_carga": 0.2015,
+      "hostname": "DESKTOP-BLDQPRM",
+      "pid": 7260
+    }
+  },
+  "bytes_modelo": 340557,
+  "n_workers": 4,
+  "fallos": []
+}

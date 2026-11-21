@@ -1,0 +1,1 @@
+"""API REST de EPIDEMIA DATA AI."""

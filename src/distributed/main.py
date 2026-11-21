@@ -4,6 +4,7 @@
   python -m src.distributed.main ejecutar --modo secuencial|paralelo|distribuido [--workers N]
   python -m src.distributed.main benchmark [--repeticiones 5]
   python -m src.distributed.main informe
+  python -m src.distributed.main ml --modo secuencial|distribuido [--workers N] [--busqueda notebook|ampliada]
 """
 import argparse
 import json
@@ -50,6 +51,8 @@ def cmd_ejecutar(a):
         info = m.iniciar()
         print("Workers:", json.dumps(info, indent=1))
         res, tm, log = m.ejecutar(a.particiones, a.operacion)
+        if m.coord.errores:
+            print("Fallos tolerados (particiones reasignadas):", m.coord.errores)
         m.cerrar()
     n = len(registros)
     prob = validate.validar_totales(res, familias) + validate.validar_log(log, n, a.particiones)
@@ -74,6 +77,37 @@ def cmd_benchmark(a):
     from .benchmark import correr
     correr(a.csv, a.operacion, a.particiones, a.repeticiones, tuple(a.paralelo), tuple(a.distribuido),
            a.remotos, a.token)
+
+
+def cmd_ml(a):
+    from . import ml_job
+    if a.modo == "secuencial":
+        r = ml_job.correr_secuencial(a.csv, a.busqueda, a.bloques, a.n_jobs)
+    else:
+        r = ml_job.correr_distribuido(a.csv, a.busqueda, a.bloques, a.n_jobs, a.workers, a.remotos, a.token)
+        print("Workers:", ", ".join(f"{w['worker']} ({w['hostname']} pid={w['pid']})" for w in r["workers"]))
+        if r["fallos"]:
+            print("Fallos tolerados (tareas reasignadas):", r["fallos"])
+    m, ti = r["mejor"], r["tiempos"]
+    print(f"Configuraciones evaluadas: {len(r['busqueda'])}")
+    print(f"Mejor: {m['nombre']} (num_leaves={m['num_leaves']}, lr={m['learning_rate']}, "
+          f"iter={m['mejor_iteracion']}) MAE validación 2024={m['MAE']:.4f}")
+    mp = r["metricas_prueba_2025"]
+    print(f"Prueba 2025: MAE={mp['MAE']:.4f} RMSE={mp['RMSE']:.4f} R2={mp['R2']:.4f}")
+    print(f"Tiempos: init={ti['t_init']:.2f}s búsqueda={ti['t_busqueda']:.2f}s final={ti['t_final']:.2f}s "
+          f"difusión={ti['t_difusion']:.3f}s predicción={ti['t_prediccion']:.3f}s "
+          f"proceso={ti['t_proceso']:.2f}s total={ti['t_total']:.2f}s")
+    prob, misma = ml_job.validar(r, a.busqueda)
+    print("VALIDACIÓN vs notebook 06:", ("OK" if not prob else prob) if misma or a.busqueda == "notebook"
+          else "no aplica (la búsqueda ampliada eligió otra configuración)")
+    print("Resultados en", ml_job.guardar(r))
+
+
+def cmd_ml_benchmark(a):
+    from .ml_benchmark import correr
+    tabla = correr(workers=tuple(a.workers), repeticiones=a.repeticiones)
+    print(tabla.to_string(index=False))
+    print("Guardado en", RESULTS / "ml_distribuido")
 
 
 def cmd_informe(a):
@@ -105,6 +139,20 @@ def main(argv=None):
     p.add_argument("--remotos", nargs="*", default=None)
     p.add_argument("--token", default=None)
     p.set_defaults(f=cmd_benchmark)
+    p = sub.add_parser("ml", help="Machine Learning distribuido (LightGBM)")
+    p.add_argument("--modo", choices=["secuencial", "distribuido"], required=True)
+    p.add_argument("--csv", default=None, help="dataset ML (por defecto data/reports/dataset_ml_entrenamiento.csv)")
+    p.add_argument("--busqueda", choices=["notebook", "ampliada"], default="notebook")
+    p.add_argument("--workers", type=int, default=4)
+    p.add_argument("--bloques", type=int, default=8, help="bloques de distritos para la predicción")
+    p.add_argument("--n-jobs", type=int, default=1, help="hilos de LightGBM por tarea")
+    p.add_argument("--remotos", nargs="*", default=None)
+    p.add_argument("--token", default=None)
+    p.set_defaults(f=cmd_ml)
+    p = sub.add_parser("ml-benchmark", help="Benchmark ML secuencial vs distribuido")
+    p.add_argument("--repeticiones", type=int, default=3)
+    p.add_argument("--workers", type=int, nargs="*", default=[2, 4])
+    p.set_defaults(f=cmd_ml_benchmark)
     p = sub.add_parser("informe"); p.add_argument("--salida", default=None)
     p.set_defaults(f=cmd_informe)
     a = ap.parse_args(argv)

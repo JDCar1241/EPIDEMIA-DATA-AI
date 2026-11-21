@@ -97,8 +97,39 @@ def test_comparacion_con_referencia():
     assert nref == len(ref) and dif == []
 
 
+def test_tolerancia_a_fallos_mapreduce():
+    """Inyección de fallo: el worker 1 'se cae' en su primera partición DESPUÉS de que el worker 0
+    ya vació la cola. La partición reencolada debe procesarla el worker vivo (antes quedaba huérfana
+    y la ejecución abortaba con 'Faltan particiones')."""
+    import time
+    csv = _csv_sintetico()
+    regs, _ = leer_registros(csv)
+    seq, _, _ = ejecutar_secuencial(particionar(regs, NP), "completa")
+
+    md = MotorDistribuido(csv, n_workers=2, base_port=5311)
+    md.iniciar()
+    victima = md.coord.conexiones[1]
+    pedir_original = victima.pedir
+
+    def pedir_que_falla(**msg):
+        time.sleep(1.0)              # el otro worker termina las demás particiones mientras tanto
+        victima.sock.close()          # caída del worker: se pierde la conexión
+        return pedir_original(**msg)  # -> OSError, igual que un nodo caído
+    victima.pedir = pedir_que_falla
+    try:
+        dis, _, log = md.ejecutar(NP, "completa")
+        errores = md.coord.errores
+    finally:
+        md.cerrar()
+    assert len(errores) == 1 and "127.0.0.1:5312" in errores[0]
+    assert validate.comparar_resultados(seq, dis) == [], "resultado incorrecto tras el fallo"
+    assert validate.validar_log(log, len(regs), NP) == []
+    assert {x["worker"] for x in log} == {"127.0.0.1:5311"}  # todo lo terminó el worker vivo
+
+
 if __name__ == "__main__":
     test_particiones_sin_perdida_ni_duplicados()
     test_equivalencia_total()
     test_comparacion_con_referencia()
+    test_tolerancia_a_fallos_mapreduce()
     print("TODAS LAS PRUEBAS PASARON")

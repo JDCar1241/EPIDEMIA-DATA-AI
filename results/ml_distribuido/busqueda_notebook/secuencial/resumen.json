@@ -1,0 +1,42 @@
+{
+  "modo": "secuencial",
+  "tipo_busqueda": "notebook",
+  "datos": {
+    "filas": 40805,
+    "train": 31682,
+    "validacion": 6584,
+    "train_final": 38266,
+    "prueba": 2539,
+    "distritos_prueba": 180,
+    "segundos_carga": 0.1177
+  },
+  "mejor": {
+    "nombre": "Más hojas",
+    "num_leaves": 63,
+    "learning_rate": 0.05,
+    "min_child_samples": 20,
+    "reg_lambda": 0.0,
+    "orden": 2,
+    "mejor_iteracion": 207,
+    "MAE": 9.666360936628916,
+    "RMSE": 23.1385942600893,
+    "R2": 0.9328609812493678,
+    "segundos": 1.360341900000094
+  },
+  "metricas_prueba_2025": {
+    "MAE": 3.3497791000896484,
+    "RMSE": 7.21042503794347,
+    "R2": 0.9322092282419929
+  },
+  "tiempos": {
+    "t_init": 0.12039409999943018,
+    "t_busqueda": 6.69744989999981,
+    "t_final": 1.1560972000006586,
+    "t_difusion": 0.0,
+    "t_prediccion": 0.08022580000033486,
+    "t_proceso": 7.933772900000804,
+    "t_total": 8.054177199999685
+  },
+  "bytes_modelo": 1430732,
+  "n_workers": 1
+}
