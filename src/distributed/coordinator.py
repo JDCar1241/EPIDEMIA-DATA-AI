@@ -78,7 +78,7 @@ class Coordinador:
             "map", tareas, procesar=lambda r: {**r, "parcial": deserializar(r["parcial"])})
         parciales = {r["particion"]: r["parcial"] for r in resp}
         log = [{"particion": resp[l["tarea"]]["particion"], "worker": l["worker"], "host": l["host"],
-                "pid_worker": l["pid_worker"], "registros": resp[l["tarea"]]["registros"],
+                "pid_worker": l["pid_worker"], "inicio_s": l["inicio_s"], "registros": resp[l["tarea"]]["registros"],
                 "segundos": resp[l["tarea"]]["segundos"]} for l in log_tareas]
         t_map = time.perf_counter() - t0
         t1 = time.perf_counter()
@@ -123,6 +123,7 @@ class Coordinador:
             cola.put(i)
         resultados, log, errores, lock = {}, [], [], threading.Lock()
         total = len(tareas)
+        t_ref = time.perf_counter()  # referencia para el diagrama de Gantt (inicio_s de cada tarea)
 
         def bucle(c):
             while c.vivo:
@@ -143,7 +144,8 @@ class Coordinador:
                         errores.append(f"{c.nombre} falló en tarea {i}: {e}")
                     return
                 entrada = {"tarea": i, "worker": c.nombre, "host": r.get("hostname"),
-                           "pid_worker": r.get("pid"), "segundos_ida_vuelta": time.perf_counter() - t0}
+                           "pid_worker": r.get("pid"), "inicio_s": t0 - t_ref,
+                           "segundos_ida_vuelta": time.perf_counter() - t0}
                 if procesar:
                     r = procesar(r)
                 with lock:

@@ -54,7 +54,7 @@ def correr_secuencial(csv=None, busqueda="notebook", n_bloques=4, n_jobs=1):
 
 
 def correr_distribuido(csv=None, busqueda="notebook", n_bloques=4, n_jobs=1, n_workers=4,
-                       remotos=None, token=None):
+                       remotos=None, token=None, base_port=None):
     from .config import resolver_csv
     from .distributed import MotorDistribuido
     try:
@@ -62,7 +62,8 @@ def correr_distribuido(csv=None, busqueda="notebook", n_bloques=4, n_jobs=1, n_w
     except FileNotFoundError:
         dengue_csv = None
     t0 = time.perf_counter()
-    motor = MotorDistribuido(dengue_csv, n_workers=n_workers, remotos=remotos, token=token)
+    extra = {"base_port": base_port} if base_port else {}
+    motor = MotorDistribuido(dengue_csv, n_workers=n_workers, remotos=remotos, token=token, **extra)
     try:
         info = motor.iniciar(cargar=False)
         coord = motor.coord
