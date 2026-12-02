@@ -1,0 +1,15 @@
+# Solo se copian al contenedor los archivos que la API necesita (ver Dockerfile).
+.git
+.venv
+**/__pycache__
+**/node_modules
+frontend/dist
+data/processed
+data/raw
+data/rejected
+notebooks
+docs
+results/secuencial
+**/*.backup*
+**/~$*
+*.docx

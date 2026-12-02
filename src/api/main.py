@@ -32,6 +32,11 @@ def salud():
     return {"estado": "ok"}
 
 
+@app.get("/api/config", tags=["general"])
+def configuracion():
+    return trabajos.config()
+
+
 @app.get("/api/filtros", tags=["general"])
 def filtros():
     return {"anios": datos.anios(), "departamentos": datos.departamentos()}
@@ -138,7 +143,7 @@ def benchmarks():
 class EntradaEjecucion(BaseModel):
     tipo: str = Field(..., examples=["mapreduce"], description="mapreduce | ml")
     modo: str = Field(..., examples=["distribuido"], description="secuencial | paralelo | distribuido")
-    workers: int = Field(4, ge=1, le=8)
+    workers: int = Field(4, ge=1, le=64)
     busqueda: str = Field("notebook", description="ML: notebook (5 configuraciones) | ampliada (25)")
 
 

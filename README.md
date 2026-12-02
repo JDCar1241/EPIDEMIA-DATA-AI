@@ -61,6 +61,18 @@ Abra http://localhost:8000 (dashboard) o http://localhost:8000/docs (documentaci
 Para desarrollar el frontend con recarga automática: `uvicorn src.api.main:app --reload --port 8000`
 en una terminal y `cd frontend; npm run dev` en otra (http://localhost:5173).
 
+### 5. Despliegue (Docker + Render)
+
+La imagen se define en `Dockerfile` (compila el frontend, instala solo `requirements-deploy.txt` y descarga
+el dataset oficial verificando su SHA-256). Con Docker instalado: `docker build -t epidemia-data-ai .` y
+`docker run -p 8000:8000 epidemia-data-ai`.
+
+En Render: **New > Blueprint**, elegir este repositorio y la rama; `render.yaml` crea el servicio web.
+El plan gratuito tiene 512 MB de RAM y 0,1 CPU, por lo que se fija `EPIDEMIA_MAX_WORKERS=1`: el
+dashboard completo funciona, pero las ejecuciones en vivo son solo secuenciales (las distribuidas se
+demuestran en local). El servicio se suspende tras 15 minutos sin visitas y tarda cerca de un minuto en
+despertar.
+
 El dashboard tiene cuatro secciones: **Panorama** (indicadores, evolución anual y semanal, ranking y
 perfil demográfico), **Incidencia** (mapa del Perú por 100 000 habitantes, ranking y tendencias),
 **Predicciones ML** (métricas, predicciones 2025 y 2026, simulador con el modelo en vivo) y

@@ -59,3 +59,13 @@ def test_ejecuciones_validan_parametros():
 def test_benchmarks():
     b = c.get("/api/distribuido/benchmarks").json()
     assert len(b["mapreduce"]) == 5 and len(b["particionamiento"]) == 5 and len(b["ml"]) == 6
+
+
+def test_config_y_limite_de_workers(monkeypatch):
+    from src.api import trabajos
+    conf = c.get("/api/config").json()
+    assert set(conf) == {"max_workers", "distribuido_disponible", "mapreduce_disponible"}
+    monkeypatch.setattr(trabajos, "MAX_WORKERS", 1)  # como en Render gratuito (EPIDEMIA_MAX_WORKERS=1)
+    assert c.get("/api/config").json()["distribuido_disponible"] is False
+    r = c.post("/api/distribuido/ejecuciones", json={"tipo": "ml", "modo": "distribuido", "workers": 2})
+    assert r.status_code == 422 and "secuenciales" in r.json()["detail"]

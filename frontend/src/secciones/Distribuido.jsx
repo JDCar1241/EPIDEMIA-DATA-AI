@@ -105,6 +105,7 @@ export default function Distribuido() {
 }
 
 function Ejecutor() {
+  const conf = useApi("/api/config").datos;
   const [cfg, setCfg] = useState({ tipo: "mapreduce", modo: "distribuido", workers: "4", busqueda: "notebook" });
   const [trabajo, setTrabajo] = useState(null);
   const [error, setError] = useState(null);
@@ -112,6 +113,18 @@ function Ejecutor() {
   const sondeo = useRef(null);
 
   useEffect(() => () => clearInterval(sondeo.current), []);
+  // Servidor con memoria limitada: solo modo secuencial y como máximo max_workers.
+  useEffect(() => {
+    if (!conf) return;
+    setCfg((c) => ({
+      ...c,
+      ...(!conf.distribuido_disponible ? { modo: "secuencial" } : {}),
+      ...(!conf.mapreduce_disponible ? { tipo: "ml", modo: conf.distribuido_disponible && c.modo !== "paralelo" ? c.modo : "secuencial" } : {}),
+      workers: String(Math.min(Number(c.workers), Math.max(2, conf.max_workers))),
+    }));
+  }, [conf]);
+  const soloSecuencial = conf && !conf.distribuido_disponible;
+  const opcWorkers = [2, 3, 4, 6, 8].filter((w) => !conf || w <= conf.max_workers).map((w) => [String(w), String(w)]);
   const ocupado = trabajo && ["pendiente", "ejecutando"].includes(trabajo.estado);
   const set = (k) => (v) => setCfg((c) => ({ ...c, [k]: v, ...(k === "tipo" && v === "ml" && c.modo === "paralelo" ? { modo: "distribuido" } : {}) }));
 
@@ -139,13 +152,19 @@ function Ejecutor() {
     <div className="grilla">
       <Tarjeta clase="c-12" titulo="Ejecutar en vivo" nota="Lanza los workers TCP, reparte las tareas y valida el resultado contra la referencia. El MapReduce requiere el CSV completo del dataset en data/processed.">
         <div className="filtros">
-          <Selector etiqueta="Tarea" valor={cfg.tipo} onChange={set("tipo")} opciones={[["mapreduce", "MapReduce (1 065 274 registros)"], ["ml", "ML distribuido (LightGBM)"]]} />
+          <Selector etiqueta="Tarea" valor={cfg.tipo} onChange={set("tipo")}
+            opciones={[...(!conf || conf.mapreduce_disponible ? [["mapreduce", "MapReduce (1 065 274 registros)"]] : []), ["ml", "ML distribuido (LightGBM)"]]} />
           <Selector etiqueta="Modalidad" valor={cfg.modo} onChange={set("modo")}
-            opciones={cfg.tipo === "mapreduce" ? [["secuencial", "Secuencial"], ["paralelo", "Paralelo (multiprocessing)"], ["distribuido", "Distribuido (workers TCP)"]] : [["secuencial", "Secuencial"], ["distribuido", "Distribuido (workers TCP)"]]} />
-          {cfg.modo !== "secuencial" && <Selector etiqueta="Workers" valor={cfg.workers} onChange={set("workers")} opciones={[["2", "2"], ["3", "3"], ["4", "4"], ["6", "6"], ["8", "8"]]} />}
+            opciones={soloSecuencial ? [["secuencial", "Secuencial"]]
+              : cfg.tipo === "mapreduce" ? [["secuencial", "Secuencial"], ["paralelo", "Paralelo (multiprocessing)"], ["distribuido", "Distribuido (workers TCP)"]] : [["secuencial", "Secuencial"], ["distribuido", "Distribuido (workers TCP)"]]} />
+          {cfg.modo !== "secuencial" && <Selector etiqueta="Workers" valor={cfg.workers} onChange={set("workers")} opciones={opcWorkers} />}
           {cfg.tipo === "ml" && <Selector etiqueta="Búsqueda" valor={cfg.busqueda} onChange={set("busqueda")} opciones={[["notebook", "5 configuraciones (notebook 06)"], ["ampliada", "25 configuraciones (~15–35 s)"]]} />}
           <button className="boton" onClick={ejecutar} disabled={ocupado}>{ocupado ? `Ejecutando… ${num(trabajo.transcurrido || 0, 1)} s` : "Ejecutar"}</button>
         </div>
+        {soloSecuencial && (
+          <div className="aviso" style={{ marginBottom: 12 }}>Este servidor en línea tiene memoria y CPU limitadas, por lo que solo permite ejecuciones secuenciales.
+            La ejecución paralela y distribuida con varios workers se demuestra en la instalación local; sus resultados medidos se muestran abajo.</div>
+        )}
         {error && <div className="error">{error}</div>}
         {trabajo?.estado === "error" && <div className="error">La ejecución falló: {trabajo.error}</div>}
         {r && <Resultado r={r} />}

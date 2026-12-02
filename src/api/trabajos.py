@@ -4,12 +4,28 @@ Se ejecuta un trabajo a la vez (los workers usan puertos fijos) en un hilo de fo
 consulta su estado. Los workers usan puertos desde 5401 para no chocar con las ejecuciones por consola
 (5001) ni con las pruebas (5301/5311). No se escriben archivos: el resultado se devuelve como JSON.
 """
+import os
 import threading
 import time
 import traceback
 import uuid
 
 PUERTO_API = 5401
+# Límite de workers por ejecución. En un servidor pequeño (p. ej. Render gratuito, 512 MB) se fija
+# EPIDEMIA_MAX_WORKERS=1 para permitir solo ejecuciones secuenciales y evitar quedarse sin memoria.
+MAX_WORKERS = max(1, int(os.environ.get("EPIDEMIA_MAX_WORKERS", "8")))
+
+
+def config():
+    """Qué puede ejecutarse en vivo en este servidor (lo consulta el dashboard)."""
+    from src.distributed.config import resolver_csv
+    try:
+        resolver_csv(None)
+        csv_ok = True
+    except FileNotFoundError:
+        csv_ok = False
+    return {"max_workers": MAX_WORKERS, "distribuido_disponible": MAX_WORKERS >= 2,
+            "mapreduce_disponible": csv_ok}
 _lock = threading.Lock()
 _trabajos = {}
 _activo = {"id": None}
@@ -113,8 +129,11 @@ def lanzar(tipo, modo, workers=4, busqueda="notebook"):
     validos = ("secuencial", "paralelo", "distribuido") if tipo == "mapreduce" else ("secuencial", "distribuido")
     if modo not in validos:
         raise ValueError(f"modo inválido para {tipo}: {modo}")
-    if not 1 <= workers <= 8:
-        raise ValueError("workers debe estar entre 1 y 8")
+    if modo != "secuencial" and MAX_WORKERS < 2:
+        raise ValueError("Este servidor solo permite ejecuciones secuenciales (memoria limitada). "
+                         "La ejecución paralela y distribuida se demuestra en la instalación local.")
+    if modo != "secuencial" and not 2 <= workers <= MAX_WORKERS:
+        raise ValueError(f"workers debe estar entre 2 y {MAX_WORKERS} en este servidor")
     with _lock:
         if _activo["id"]:
             raise RuntimeError("Ya hay una ejecución en curso; espere a que termine.")

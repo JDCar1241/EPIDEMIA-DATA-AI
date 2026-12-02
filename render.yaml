@@ -1,0 +1,14 @@
+# Blueprint de Render: Dashboard > New > Blueprint > seleccionar este repositorio.
+services:
+  - type: web
+    name: epidemia-data-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/salud
+    autoDeploy: true
+    envVars:
+      # Plan gratuito: 512 MB de RAM y 0,1 CPU -> solo ejecuciones en vivo secuenciales.
+      # En un plan con más memoria (>= 2 GB) puede subirse a 4.
+      - key: EPIDEMIA_MAX_WORKERS
+        value: "1"
